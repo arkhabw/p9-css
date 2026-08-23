@@ -1,132 +1,151 @@
 import { Link } from 'react-router-dom';
-import { Heart, Code, Palette, Gamepad2, Headphones, ArrowLeft, ArrowRight, Sparkles, Home } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Code, Palette, Gamepad2, Headphones } from 'lucide-react';
 
 export default function Hobby() {
   const hobbies = [
     {
-      title: 'Web & Software Exploration',
+      num: '01',
+      title: 'Eksperimen Web UI & Micro-interactions',
+      category: 'Teknikal & Logika',
+      desc: 'Bukan sekadar menulis kode HTML/CSS, tapi mencari ritme transisi yang halus, hierarki layout yang seimbang, dan struktur komponen React yang bersih. Menikmati proses mengubah ide desain abstrak menjadi aplikasi web yang responsif dan interaktif.',
       icon: Code,
-      category: 'Teknologi',
-      color: 'from-blue-500 to-indigo-600',
-      bgLight: 'bg-blue-50 text-blue-700 border-blue-100',
-      description: 'Senang bereksperimen dengan teknologi frontend terbaru, mencoba framework CSS seperti Tailwind, dan membangun mini-project web interaktif.',
+      tags: ['React', 'Tailwind', 'CSS Architecture', 'UI Prototyping'],
     },
     {
-      title: 'UI/UX & Desain Grafis',
+      num: '02',
+      title: 'Eksplorasi Tipografi & Tata Letak Visual',
+      category: 'Estetika & Desain',
+      desc: 'Membedah kombinasi font, proporsi whitespace, dan palet warna netral yang menonjolkan konten utama. Terinspirasi dari gaya desain majalah modern, desain arsitektur, dan prinsip Swiss typography yang minimalis namun tegas.',
       icon: Palette,
-      category: 'Kreativitas',
-      color: 'from-pink-500 to-rose-600',
-      bgLight: 'bg-pink-50 text-pink-700 border-pink-100',
-      description: 'Menemukan kombinasi warna, tipografi, dan tata letak yang proporsional untuk menciptakan pengalaman visual antarmuka yang bersih dan intuitif.',
+      tags: ['Type Pairing', 'Editorial Layout', 'Minimalism', 'Figma'],
     },
     {
-      title: 'Gaming & Strategic Play',
+      num: '03',
+      title: 'Gaming Strategi & Analisis Taktik',
+      category: 'Fokus & Refleks',
+      desc: 'Bermain game berbasis strategi kompetitif untuk melatih cara berpikir analitis di bawah batasan waktu, adaptasi taktik, serta koordinasi tim yang efektif. Memberikan ruang istirahat aktif sekaligus mengasah ketajaman fokus.',
       icon: Gamepad2,
-      category: 'Hiburan & Fokus',
-      color: 'from-purple-500 to-indigo-600',
-      bgLight: 'bg-purple-50 text-purple-700 border-purple-100',
-      description: 'Bermain game berbasis strategi dan teka-teki untuk melatih pemecahan masalah secara cepat, kerja sama tim, dan ketangkasan kognitif.',
+      tags: ['Strategy Games', 'Teamwork', 'Quick Decision', 'Pattern Analysis'],
     },
     {
-      title: 'Musik & Multimedia Creation',
+      num: '04',
+      title: 'Kurasi Audio & Musik Ambient',
+      category: 'Flow & Relaksasi',
+      desc: 'Mendengarkan beragam genre musik dari synthwave, lo-fi, hingga instrumental ambient untuk membangun suasana fokus optimal saat melakukan sesi coding atau membaca dokumentasi teknis.',
       icon: Headphones,
-      category: 'Inspirasi',
-      color: 'from-amber-500 to-orange-600',
-      bgLight: 'bg-amber-50 text-amber-700 border-amber-100',
-      description: 'Mendengarkan beragam genre musik untuk meningkatkan produktivitas serta mengeksplorasi penyuntingan media audio-visual.',
+      tags: ['Focus Flow', 'Deep Work', 'Ambient Audio', 'Creativity Booster'],
     },
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+      
       {/* Top Navigation */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-purple-600 transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-xs"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-zinc-950 transition-colors bg-white px-3.5 py-1.5 rounded-lg border border-zinc-200 shadow-xs"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Menu Utama</span>
         </Link>
       </div>
 
-      {/* Header Banner */}
-      <div className="bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600 rounded-3xl p-6 sm:p-10 text-white shadow-lg mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold mb-3">
-          <Heart className="w-3.5 h-3.5 fill-current" />
-          <span>Minat & Kegemaran</span>
+      {/* Header Editorial */}
+      <div className="border-b border-zinc-200 pb-10 mb-12">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-purple-100 text-purple-900 uppercase tracking-wider">
+            Rute 02 / Eksplorasi
+          </span>
+          <span className="text-zinc-300">•</span>
+          <span className="font-mono text-xs text-zinc-500">Minat & Kebiasaan Produktif</span>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
-          Hobi & Passion Saya
+
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight max-w-2xl">
+          Aktivitas, Eksplorasi Kreatif, dan Sumber Inspirasi
         </h1>
-        <p className="text-white/90 text-sm sm:text-base max-w-2xl leading-relaxed">
-          Berikut adalah beberapa kegiatan yang selalu memberikan energi positif, memicu kreativitas, serta mengasah keterampilan logika dan estetika setiap harinya.
+
+        <p className="mt-4 text-base text-zinc-600 max-w-2xl leading-relaxed">
+          Kumpulan kegiatan yang mengisi waktu luang di luar rutinitas kuliah, menjaga keseimbangan antara logika pemrograman dan kepekaan estetika visual.
         </p>
       </div>
 
-      {/* Hobbies Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-        {hobbies.map((hobby, index) => {
+      {/* Asymmetric Magazine List */}
+      <div className="space-y-6 mb-12">
+        {hobbies.map((hobby) => {
           const Icon = hobby.icon;
           return (
             <div
-              key={index}
-              className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between"
+              key={hobby.num}
+              className="bg-white rounded-2xl border border-zinc-200/90 p-6 sm:p-8 shadow-xs hover:border-zinc-400 transition-all flex flex-col md:flex-row md:items-start justify-between gap-6"
             >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <div className={`w-12 h-12 rounded-xl bg-gradient-to-tr ${hobby.color} text-white flex items-center justify-center shadow-xs`}>
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <span className={`px-2.5 py-1 rounded-full text-xs font-semibold border ${hobby.bgLight}`}>
+              {/* Left Column: Number & Icon */}
+              <div className="flex items-center md:flex-col md:items-start gap-4 md:w-36 shrink-0">
+                <span className="font-mono text-2xl sm:text-3xl font-extrabold text-zinc-300">
+                  {hobby.num}
+                </span>
+                <div className="w-10 h-10 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-800 flex items-center justify-center">
+                  <Icon className="w-5 h-5" />
+                </div>
+              </div>
+
+              {/* Middle Column: Title & Description */}
+              <div className="flex-1 space-y-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-xl font-bold text-zinc-900 tracking-tight">
+                    {hobby.title}
+                  </h2>
+                  <span className="text-[11px] font-mono font-medium px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-700">
                     {hobby.category}
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900 mb-2">{hobby.title}</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">{hobby.description}</p>
-              </div>
-              <div className="mt-5 pt-4 border-t border-slate-100 text-xs font-medium text-purple-600 flex items-center gap-1">
-                <span>Hobi #{index + 1}</span>
+
+                <p className="text-sm text-zinc-600 leading-relaxed max-w-2xl">
+                  {hobby.desc}
+                </p>
+
+                {/* Tags */}
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {hobby.tags.map((tag, i) => (
+                    <span
+                      key={i}
+                      className="text-[11px] font-mono text-zinc-500 bg-zinc-50 border border-zinc-200 px-2.5 py-1 rounded-md"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
           );
         })}
       </div>
 
-      {/* Navigation Footer */}
+      {/* Cross Navigation */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
           to="/home"
-          className="group flex items-center justify-between p-5 rounded-2xl bg-white hover:bg-blue-50/40 border border-slate-200 hover:border-blue-200 shadow-sm hover:shadow-md transition-all duration-200"
+          className="group p-5 bg-white rounded-xl border border-zinc-200/90 hover:border-zinc-900 shadow-xs flex items-center justify-between transition-all"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Home className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs text-slate-500 font-medium">Lihat Profil</div>
-              <div className="text-slate-900 font-bold text-sm sm:text-base">Ke Halaman Home</div>
-            </div>
+          <div>
+            <div className="text-[11px] font-mono text-zinc-400">Navigasi Sebelumnya (01)</div>
+            <div className="text-sm font-bold text-zinc-900 mt-0.5">Tinjau Profil Pengembang</div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
+          <ArrowLeft className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:-translate-x-1 transition-all" />
         </Link>
 
         <Link
           to="/dream"
-          className="group flex items-center justify-between p-5 rounded-2xl bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-200 shadow-sm hover:shadow-md transition-all duration-200"
+          className="group p-5 bg-white rounded-xl border border-zinc-200/90 hover:border-zinc-900 shadow-xs flex items-center justify-between transition-all"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs text-slate-500 font-medium">Lihat Cita-Cita</div>
-              <div className="text-slate-900 font-bold text-sm sm:text-base">Ke Halaman Dream</div>
-            </div>
+          <div>
+            <div className="text-[11px] font-mono text-zinc-400">Navigasi Lanjutan (03)</div>
+            <div className="text-sm font-bold text-zinc-900 mt-0.5">Baca Roadmap & Cita-Cita</div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
+          <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 transition-all" />
         </Link>
       </div>
+
     </div>
   );
 }

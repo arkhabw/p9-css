@@ -1,117 +1,174 @@
 import { Link } from 'react-router-dom';
-import { User, GraduationCap, FileText, Code2, ArrowLeft, ArrowRight, Sparkles, Heart } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Laptop, Code2, Compass, CheckCircle } from 'lucide-react';
 
 export default function Home() {
+  const tools = [
+    { name: 'React', desc: 'Library antarmuka berbasis komponen' },
+    { name: 'Tailwind CSS', desc: 'Sistem utilitas desain cepat & presisi' },
+    { name: 'JavaScript (ES6+)', desc: 'Logika pemrograman modern & asinkron' },
+    { name: 'Vite', desc: 'Build tool generasi baru super kencang' },
+    { name: 'React Router', desc: 'Manajemen rute & navigasi sisi klien' },
+    { name: 'Git & GitHub', desc: 'Kontrol versi & manajemen kolaborasi' },
+  ];
+
+  const focusPoints = [
+    {
+      title: 'Struktur Komponen Rapi',
+      detail: 'Memecah kode ke dalam bagian-bagian mandiri yang mudah dirawat (maintainable).',
+    },
+    {
+      title: 'Desain Responsif Sejati',
+      detail: 'Menjamin kenyamanan baca di ponsel pintar hingga layar monitor resolusi tinggi.',
+    },
+    {
+      title: 'Performa & Aksesibilitas',
+      detail: 'Mengutamakan hierarki visual yang jelas, waktu muat instan, dan semantik HTML yang benar.',
+    },
+  ];
+
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
-      {/* Top Breadcrumb / Back Link */}
-      <div className="mb-6">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+      
+      {/* Top Back Navigation */}
+      <div className="mb-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-xs"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-zinc-950 transition-colors bg-white px-3.5 py-1.5 rounded-lg border border-zinc-200 shadow-xs"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Menu Utama</span>
         </Link>
       </div>
 
-      {/* Main Profile Card */}
-      <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-200/80 mb-8">
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-8 text-center sm:text-left">
-          {/* Avatar / Photo placeholder */}
-          <div className="relative">
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-md text-3xl font-black">
-              AB
+      {/* Main Hero & Profile Intro */}
+      <div className="bg-white rounded-2xl border border-zinc-200/90 p-6 sm:p-10 mb-8 shadow-xs">
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
+          
+          <div className="flex-1 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-mono">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Mahasiswa Aktif • Angkatan 2024/2026</span>
             </div>
-            <span className="absolute -bottom-2 -right-2 px-2.5 py-1 bg-emerald-500 text-white text-xs font-bold rounded-full border-2 border-white shadow-xs">
-              Active
-            </span>
-          </div>
 
-          {/* Core Info */}
-          <div className="flex-1 space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-semibold">
-              <User className="w-3.5 h-3.5" />
-              <span>Profil Pengembang</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight">
               Arkha BW
             </h1>
-            <div className="flex items-center justify-center sm:justify-start gap-2 text-indigo-600 font-semibold text-sm sm:text-base">
-              <GraduationCap className="w-5 h-5" />
-              <span>Teknik Informatika / Multimedia Web Development</span>
+
+            <div className="flex items-center gap-2 text-zinc-700 font-semibold text-sm sm:text-base">
+              <BookOpen className="w-4 h-4 text-zinc-900" />
+              <span>Teknik Informatika — Konsentrasi Web Development & Multimedia</span>
             </div>
-            <p className="text-slate-600 leading-relaxed text-sm sm:text-base pt-2">
-              Halo! Saya adalah seorang mahasiswa yang antusias dalam bidang pengembangan web modern, rekayasa antarmuka pengguna (Frontend Development), dan eksplorasi teknologi multimedia interaktif. Saya suka membangun aplikasi web yang cepat, responsif, dan memberikan pengalaman pengguna yang menyenangkan.
+
+            <p className="text-zinc-600 text-sm sm:text-base leading-relaxed max-w-2xl pt-2">
+              Halo, saya Arkha. Saya mendalami dunia rekayasa antarmuka web dengan fokus utama pada pembuatan aplikasi web modern yang fungsional, estetik, dan nyaman digunakan. Melalui praktikum ini, saya mengeksplorasi integrasi antara arsitektur komponen React dengan styling utility-first dari Tailwind CSS.
             </p>
+          </div>
+
+          {/* Minimalist Profile Monogram Card */}
+          <div className="w-full md:w-56 p-5 bg-zinc-50 rounded-xl border border-zinc-200 flex flex-col justify-between self-stretch">
+            <div className="space-y-3">
+              <div className="w-12 h-12 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-mono font-bold text-lg">
+                AB
+              </div>
+              <div>
+                <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Peran Saat Ini</div>
+                <div className="text-xs font-bold text-zinc-900 mt-0.5">Frontend Developer Learner</div>
+              </div>
+              <div>
+                <div className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">Lokasi</div>
+                <div className="text-xs font-bold text-zinc-900 mt-0.5">Indonesia</div>
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-zinc-200 mt-4">
+              <span className="text-[11px] font-mono text-emerald-700 font-semibold flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
+                Siap Berkolaborasi
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      {/* Bento Grid: Tools & Principles */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-10">
+        
+        {/* Tech Stack List (7 cols) */}
+        <div className="lg:col-span-7 bg-white rounded-2xl border border-zinc-200/90 p-6 sm:p-8 shadow-xs">
+          <div className="flex items-center gap-2 mb-5">
+            <Code2 className="w-4 h-4 text-zinc-900" />
+            <h2 className="text-lg font-bold text-zinc-900">Perangkat & Ekosistem Utama</h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {tools.map((tool, idx) => (
+              <div
+                key={idx}
+                className="p-3.5 rounded-xl bg-zinc-50/80 border border-zinc-200/80 flex flex-col justify-between"
+              >
+                <div className="font-mono text-xs font-bold text-zinc-900">{tool.name}</div>
+                <div className="text-xs text-zinc-500 mt-1 leading-snug">{tool.desc}</div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Detailed Info Grid */}
-        <div className="mt-8 pt-8 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
-            <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
-              <FileText className="w-4 h-4 text-blue-600" />
-              <span>Tentang Saya</span>
+        {/* Principles / Approach (5 cols) */}
+        <div className="lg:col-span-5 bg-white rounded-2xl border border-zinc-200/90 p-6 sm:p-8 shadow-xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center gap-2 mb-5">
+              <Laptop className="w-4 h-4 text-zinc-900" />
+              <h2 className="text-lg font-bold text-zinc-900">Prinsip Pengerjaan</h2>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Memiliki dedikasi tinggi untuk terus belajar dan mengimplementasikan teknologi web terkini seperti React.js, Tailwind CSS, dan arsitektur Single Page Application (SPA).
-            </p>
-          </div>
 
-          <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
-            <div className="flex items-center gap-2 text-slate-900 font-bold text-sm">
-              <Code2 className="w-4 h-4 text-indigo-600" />
-              <span>Keahlian & Teknologi</span>
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {['React.js', 'Tailwind CSS', 'React Router', 'JavaScript', 'HTML5 & CSS3', 'Vite', 'Git & GitHub'].map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-medium"
-                >
-                  {tech}
-                </span>
+            <div className="space-y-4">
+              {focusPoints.map((point, idx) => (
+                <div key={idx} className="flex items-start gap-3">
+                  <CheckCircle className="w-4 h-4 text-zinc-800 shrink-0 mt-0.5" />
+                  <div>
+                    <h3 className="text-xs font-bold text-zinc-900">{point.title}</h3>
+                    <p className="text-xs text-zinc-500 mt-0.5 leading-relaxed">{point.detail}</p>
+                  </div>
+                </div>
               ))}
             </div>
           </div>
+
+          <div className="mt-6 pt-4 border-t border-zinc-100">
+            <p className="text-[11px] font-mono text-zinc-400">
+              Prinsip dasar yang diterapkan dalam proyek Pertemuan 9.
+            </p>
+          </div>
         </div>
+
       </div>
 
-      {/* Quick Navigation Footer Cards */}
+      {/* Specific CTAs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
-          to="/dream"
-          className="group flex items-center justify-between p-5 rounded-2xl bg-white hover:bg-emerald-50/40 border border-slate-200 hover:border-emerald-200 shadow-sm hover:shadow-md transition-all duration-200"
+          to="/hobby"
+          className="group p-5 bg-white rounded-xl border border-zinc-200/90 hover:border-zinc-900 shadow-xs flex items-center justify-between transition-all"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs text-slate-500 font-medium">Halaman Selanjutnya</div>
-              <div className="text-slate-900 font-bold text-sm sm:text-base">Lihat Cita-Cita (Dream)</div>
-            </div>
+          <div>
+            <div className="text-[11px] font-mono text-zinc-400">Navigasi Lanjutan (02)</div>
+            <div className="text-sm font-bold text-zinc-900 mt-0.5">Eksplorasi Hobi & Minat</div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-emerald-600 group-hover:translate-x-1 transition-all" />
+          <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 transition-all" />
         </Link>
 
         <Link
-          to="/hobby"
-          className="group flex items-center justify-between p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-purple-200 shadow-sm hover:shadow-md transition-all duration-200"
+          to="/dream"
+          className="group p-5 bg-white rounded-xl border border-zinc-200/90 hover:border-zinc-900 shadow-xs flex items-center justify-between transition-all"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Heart className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs text-slate-500 font-medium">Halaman Lainnya</div>
-              <div className="text-slate-900 font-bold text-sm sm:text-base">Lihat Hobi (Hobby)</div>
-            </div>
+          <div>
+            <div className="text-[11px] font-mono text-zinc-400">Navigasi Lanjutan (03)</div>
+            <div className="text-sm font-bold text-zinc-900 mt-0.5">Visi & Roadmap Karir</div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
+          <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 transition-all" />
         </Link>
       </div>
+
     </div>
   );
 }

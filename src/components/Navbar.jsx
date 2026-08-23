@@ -1,30 +1,40 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Home, Sparkles, Heart, Menu, ArrowLeft } from 'lucide-react';
+import { Compass, User, Sparkles, Heart } from 'lucide-react';
 
 export default function Navbar() {
   const location = useLocation();
 
   const navItems = [
-    { path: '/', label: 'Menu Utama', icon: Menu },
-    { path: '/home', label: 'Home', icon: Home },
-    { path: '/dream', label: 'Dream', icon: Sparkles },
-    { path: '/hobby', label: 'Hobby', icon: Heart },
+    { path: '/', label: 'Index / Menu', icon: Compass },
+    { path: '/home', label: 'Profil', icon: User },
+    { path: '/hobby', label: 'Eksplorasi', icon: Heart },
+    { path: '/dream', label: 'Roadmap', icon: Sparkles },
   ];
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-white/80 border-b border-slate-200 shadow-xs">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-[#FAFAF9]/90 border-b border-zinc-200">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        
+        {/* Brand / Lab Indicator */}
         <Link 
           to="/" 
-          className="flex items-center gap-2 font-bold text-slate-800 hover:text-indigo-600 transition-colors"
+          className="flex items-center gap-2.5 group"
         >
-          <span className="w-8 h-8 rounded-lg bg-gradient-to-tr from-pink-500 via-purple-500 to-indigo-500 flex items-center justify-center text-white font-black text-sm shadow-sm">
+          <div className="w-8 h-8 rounded-lg bg-zinc-900 text-white flex items-center justify-center font-mono font-bold text-xs tracking-tight group-hover:bg-zinc-800 transition-colors">
             P9
-          </span>
-          <span className="tracking-tight text-base sm:text-lg">KSM Multimedia 2026</span>
+          </div>
+          <div className="flex flex-col">
+            <span className="font-heading font-bold text-sm tracking-tight text-zinc-900">
+              Lab Web Frontend
+            </span>
+            <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider -mt-0.5">
+              KSM Multimedia 2026
+            </span>
+          </div>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
+        {/* Navigation Links */}
+        <nav className="flex items-center gap-1 sm:gap-1.5">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
@@ -32,13 +42,13 @@ export default function Navbar() {
               <Link
                 key={item.path}
                 to={item.path}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 ${
                   isActive
-                    ? 'bg-slate-900 text-white shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'bg-zinc-900 text-white shadow-xs font-semibold'
+                    : 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <Icon className="w-3.5 h-3.5" />
                 <span>{item.label}</span>
               </Link>
             );

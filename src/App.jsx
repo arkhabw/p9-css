@@ -10,7 +10,7 @@ import NotFound from './pages/NotFound';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-slate-100 text-slate-800 font-sans selection:bg-pink-500 selection:text-white">
+      <div className="min-h-screen flex flex-col bg-[#FAFAF9] text-zinc-800 font-sans selection:bg-zinc-900 selection:text-white">
         <Navbar />
         <main className="flex-1">
           <Routes>

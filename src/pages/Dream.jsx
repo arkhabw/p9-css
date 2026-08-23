@@ -1,147 +1,188 @@
 import { Link } from 'react-router-dom';
-import { Sparkles, Rocket, Target, CheckCircle2, ArrowLeft, ArrowRight, Home, Heart, Award } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Target, CheckCircle2, Compass, Award, GitBranch } from 'lucide-react';
 
 export default function Dream() {
-  const milestones = [
+  const roadmap = [
     {
-      phase: 'Fase 1: Fundamental & Keahlian Inti',
-      target: 'Menguasai ekosistem Frontend Modern (React, Tailwind CSS, TypeScript, dan Next.js) secara mendalam.',
-      status: 'Sedang Berjalan',
+      phase: 'Fase 01',
+      title: 'Fondasi Teknis & Pemahaman Arsitektur Modern',
+      status: 'Sedang Dijalani',
       active: true,
+      points: [
+        'Memahami arsitektur Single Page Application (SPA) dan optimasi Virtual DOM pada React.',
+        'Menguasai utility-first styling menggunakan Tailwind CSS untuk konsistensi sistem desain.',
+        'Membangun portofolio interaktif dengan kode bersih dan standar git yang rapi.',
+      ],
     },
     {
-      phase: 'Fase 2: Portofolio & Kontribusi Nyata',
-      target: 'Membangun aplikasi web fullstack skala produksi, berkontribusi ke open source, dan magang di industri teknologi.',
+      phase: 'Fase 02',
+      title: 'Proyek Skala Riil & Pengalaman Kolaborasi Industri',
       status: 'Target Mendatang',
       active: false,
+      points: [
+        'Membangun aplikasi full-stack dengan integrasi API, database, dan sistem autentikasi aman.',
+        'Mengikuti program magang atau kerja sama tim untuk memahami ritme sprint di industri.',
+        'Berkontribusi aktif dalam repositori open-source dan komunitas teknologi.',
+      ],
     },
     {
-      phase: 'Fase 3: Senior Software Engineer & Tech Innovator',
-      target: 'Memimpin arsitektur sistem software inovatif yang memecahkan masalah nyata dan berdampak positif bagi masyarakat.',
+      phase: 'Fase 03',
+      title: 'Full Stack Software Engineer & Engineering Leadership',
       status: 'Visi Jangka Panjang',
       active: false,
+      points: [
+        'Merancang arsitektur sistem perangkat lunak yang efisien, handal, dan mudah dikembangkan.',
+        'Membimbing rekan tim yunior serta mengedepankan praktik terbaik (clean code & testing).',
+        'Menciptakan produk digital mandiri yang memberi solusi nyata bagi masyarakat.',
+      ],
     },
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 sm:py-14">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16">
+      
       {/* Top Navigation */}
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-8">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-emerald-600 transition-colors bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-xs"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-zinc-600 hover:text-zinc-950 transition-colors bg-white px-3.5 py-1.5 rounded-lg border border-zinc-200 shadow-xs"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Menu Utama</span>
         </Link>
       </div>
 
-      {/* Hero Banner */}
-      <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 rounded-3xl p-6 sm:p-10 text-white shadow-lg mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs font-semibold mb-3">
-          <Rocket className="w-3.5 h-3.5" />
-          <span>Aspirasi & Masa Depan</span>
+      {/* Header Section */}
+      <div className="border-b border-zinc-200 pb-10 mb-12">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-900 uppercase tracking-wider">
+            Rute 03 / Roadmap
+          </span>
+          <span className="text-zinc-300">•</span>
+          <span className="font-mono text-xs text-zinc-500">Aspirasi Profesional</span>
         </div>
-        <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
-          Cita-Cita & Visi Masa Depan
+
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight max-w-3xl">
+          Peta Jalan Menuju Full Stack Software Engineer Profesional
         </h1>
-        <p className="text-white/90 text-sm sm:text-base max-w-2xl leading-relaxed">
-          Menjadi seorang <span className="font-bold underline decoration-emerald-300 underline-offset-4">Full Stack Software Engineer & Tech Leader</span> yang mampu menciptakan produk digital inovatif, efisien, dan bermanfaat secara luas.
+
+        <p className="mt-4 text-base text-zinc-600 max-w-2xl leading-relaxed">
+          Bukan sekadar mengejar gelar jabatan, melainkan komitmen bertahap untuk membangun pemahaman teknis yang mendalam, etos kerja tim yang solid, serta kemampuan menyelesaikan masalah riil melalui teknologi.
         </p>
       </div>
 
-      {/* Main Goal Section */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-xs mb-8">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-            <Target className="w-5 h-5" />
+      {/* Target Definition Banner */}
+      <div className="bg-zinc-900 text-white rounded-2xl p-6 sm:p-8 mb-10 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="space-y-2">
+          <div className="text-[11px] font-mono text-emerald-400 uppercase tracking-wider">
+            Sasaran Karir Utama
           </div>
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">Rencana Strategis & Roadmap Karir</h2>
-            <p className="text-xs sm:text-sm text-slate-500">Langkah terstruktur untuk mewujudkan impian di industri teknologi</p>
-          </div>
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+            Lead Software Engineer & Creative Technologist
+          </h2>
+          <p className="text-sm text-zinc-400 max-w-xl leading-relaxed">
+            Fokus pada rekayasa web mutakhir yang menghubungkan kecanggihan performa backend dengan keindahan interaksi frontend.
+          </p>
         </div>
 
-        <div className="space-y-4">
-          {milestones.map((item, idx) => (
-            <div
-              key={idx}
-              className={`p-5 rounded-2xl border transition-all ${
-                item.active
-                  ? 'bg-emerald-50/50 border-emerald-200'
-                  : 'bg-slate-50/70 border-slate-200/70 hover:border-slate-300'
-              }`}
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2
-                    className={`w-5 h-5 ${item.active ? 'text-emerald-600' : 'text-slate-400'}`}
-                  />
-                  <h3 className="font-bold text-slate-900 text-sm sm:text-base">{item.phase}</h3>
-                </div>
+        <div className="p-4 bg-zinc-800/80 rounded-xl border border-zinc-700/80 text-center md:text-right shrink-0">
+          <div className="text-xs font-mono text-zinc-400">Komitmen Belajar</div>
+          <div className="text-lg font-bold text-white mt-0.5">Konsisten Harian</div>
+        </div>
+      </div>
+
+      {/* Structured Roadmap Timeline */}
+      <div className="space-y-6 mb-12">
+        {roadmap.map((item, idx) => (
+          <div
+            key={idx}
+            className={`p-6 sm:p-8 rounded-2xl border transition-all ${
+              item.active
+                ? 'bg-white border-zinc-900 shadow-sm'
+                : 'bg-white/80 border-zinc-200/90 hover:border-zinc-300'
+            }`}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div className="flex items-center gap-3">
                 <span
-                  className={`text-xs font-semibold px-3 py-1 rounded-full w-fit ${
-                    item.active
-                      ? 'bg-emerald-600 text-white'
-                      : 'bg-slate-200 text-slate-600'
+                  className={`font-mono text-xs font-bold px-2.5 py-1 rounded-md ${
+                    item.active ? 'bg-zinc-900 text-white' : 'bg-zinc-100 text-zinc-700'
                   }`}
                 >
-                  {item.status}
+                  {item.phase}
                 </span>
+                <h3 className="text-base sm:text-lg font-bold text-zinc-900 tracking-tight">
+                  {item.title}
+                </h3>
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 pl-7">{item.target}</p>
-            </div>
-          ))}
-        </div>
 
-        {/* Motivational Card */}
-        <div className="mt-6 p-5 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white flex items-start gap-4">
-          <div className="p-2.5 rounded-xl bg-white/10 text-emerald-400">
-            <Award className="w-6 h-6" />
+              <span
+                className={`text-[11px] font-mono font-semibold px-3 py-1 rounded-full w-fit ${
+                  item.active
+                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                    : 'bg-zinc-100 text-zinc-500'
+                }`}
+              >
+                {item.status}
+              </span>
+            </div>
+
+            <ul className="space-y-2 pt-2 border-t border-zinc-100">
+              {item.points.map((point, pIdx) => (
+                <li key={pIdx} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                  <CheckCircle2
+                    className={`w-4 h-4 shrink-0 mt-0.5 ${
+                      item.active ? 'text-zinc-900' : 'text-zinc-400'
+                    }`}
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
           </div>
+        ))}
+      </div>
+
+      {/* Ethos Quote Note */}
+      <div className="p-6 bg-zinc-100/70 rounded-2xl border border-zinc-200 mb-10">
+        <div className="flex items-start gap-3.5">
+          <Award className="w-5 h-5 text-zinc-900 shrink-0 mt-0.5" />
           <div>
-            <h4 className="font-bold text-sm sm:text-base text-white mb-1">Motto Perjalanan</h4>
-            <p className="text-xs sm:text-sm text-slate-300 italic leading-relaxed">
-              "Keahlian bukan diraih dalam satu malam, melainkan melalui konsistensi menulis kode, keberanian memecahkan masalah, dan kemauan untuk terus belajar hal baru setiap hari."
+            <h4 className="text-xs font-mono font-bold text-zinc-900 uppercase tracking-wider mb-1">
+              Catatan Refleksi
+            </h4>
+            <p className="text-xs sm:text-sm text-zinc-600 italic leading-relaxed">
+              "Keahlian teknis adalah modal awal, namun konsistensi, kemauan mendengar masukan, serta kejujuran dalam memecahkan masalah adalah hal yang menjadikan karya kita bermakna bagi orang lain."
             </p>
           </div>
         </div>
       </div>
 
-      {/* Navigation Footer */}
+      {/* Cross Navigation */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link
           to="/home"
-          className="group flex items-center justify-between p-5 rounded-2xl bg-white hover:bg-blue-50/40 border border-slate-200 hover:border-blue-200 shadow-sm hover:shadow-md transition-all duration-200"
+          className="group p-5 bg-white rounded-xl border border-zinc-200/90 hover:border-zinc-900 shadow-xs flex items-center justify-between transition-all"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Home className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs text-slate-500 font-medium">Lihat Profil</div>
-              <div className="text-slate-900 font-bold text-sm sm:text-base">Ke Halaman Home</div>
-            </div>
+          <div>
+            <div className="text-[11px] font-mono text-zinc-400">Navigasi Rute 01</div>
+            <div className="text-sm font-bold text-zinc-900 mt-0.5">Tinjau Profil Pengembang</div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" />
+          <ArrowLeft className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:-translate-x-1 transition-all" />
         </Link>
 
         <Link
           to="/hobby"
-          className="group flex items-center justify-between p-5 rounded-2xl bg-white hover:bg-purple-50/40 border border-slate-200 hover:border-purple-200 shadow-sm hover:shadow-md transition-all duration-200"
+          className="group p-5 bg-white rounded-xl border border-zinc-200/90 hover:border-zinc-900 shadow-xs flex items-center justify-between transition-all"
         >
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center group-hover:scale-105 transition-transform">
-              <Heart className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs text-slate-500 font-medium">Lihat Hobi</div>
-              <div className="text-slate-900 font-bold text-sm sm:text-base">Ke Halaman Hobby</div>
-            </div>
+          <div>
+            <div className="text-[11px] font-mono text-zinc-400">Navigasi Rute 02</div>
+            <div className="text-sm font-bold text-zinc-900 mt-0.5">Lihat Catatan Eksplorasi</div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" />
+          <ArrowRight className="w-4 h-4 text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 transition-all" />
         </Link>
       </div>
+
     </div>
   );
 }
